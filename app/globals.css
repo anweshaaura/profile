@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page-bg: #f4fbff;
+  --text-primary: #0a2540;
+}
+
+.dark {
+  color-scheme: dark;
+  --page-bg: #071827;
+  --text-primary: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+@layer utilities {
+  .glass-panel {
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 24px 70px rgba(10, 37, 64, 0.12);
+    backdrop-filter: blur(22px);
+  }
+
+  .dark .glass-panel {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(10, 37, 64, 0.48);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  }
+
+  .section-pad {
+    padding-block: 5rem;
+  }
+
+  @media (max-width: 768px) {
+    .section-pad {
+      padding-block: 4rem;
+    }
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(5deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
